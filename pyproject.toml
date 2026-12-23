@@ -36,6 +36,10 @@ exclude = [
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
 
+[tool.ruff.lint.per-file-ignores]
+# 既有草稿文件暂不越界格式化，待后续 models/core 专项 PR 统一整理
+"models/structures.py" = ["I001"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
