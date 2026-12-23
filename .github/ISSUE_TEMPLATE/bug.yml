@@ -1,0 +1,48 @@
+name: Bug 缺陷报告
+description: 反馈代码错误、几何校验误判、AI 解析失败或 3D 渲染异常
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: module
+    attributes:
+      label: 所属模块
+      options:
+        - models / core（契约底座）
+        - engine（几何与规则校验引擎）
+        - ai（AI 算法与推理闭环）
+        - backend（轻量后端服务）
+        - frontend（前端与 3D 可视化）
+        - ci / infra（CI 或环境脚本）
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: 最小复现步骤与输入
+      description: 请尽量提供最小复现 JSON、Prompt、零件组合或执行命令（便于直接转成回归单测）。
+      placeholder: |
+        1. 执行命令 / 输入 JSON：
+        ```json
+        {}
+        ```
+        2. 触发步骤...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: 预期行为 vs 实际行为
+      placeholder: |
+        - **预期**：...
+        - **实际**：...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 报错日志 / 截图 / 环境信息（可选）
+      description: 贴出完整堆栈、OS（Windows/Linux）、Python/Node 版本或异常截图。
