@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.1",
+  "metadata": {
+    "name": "invalid_left_handed_rotation",
+    "description": "Schema-invalid fixture: block axes (+X, -Y, +Z) form a left-handed reflection and must be rejected by Pydantic.",
+    "expected_stage": "pydantic",
+    "expected_error": "left_handed_rotation"
+  },
+  "blocks": [
+    {
+      "instance_id": "reflected_beam",
+      "type_id": "beam_4_both_end_tenon",
+      "origin_x": 2,
+      "origin_y": 2,
+      "origin_z": 2,
+      "local_x_in_world": "+X",
+      "local_y_in_world": "-Y",
+      "local_z_in_world": "+Z"
+    }
+  ],
+  "connections": []
+}
