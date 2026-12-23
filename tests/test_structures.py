@@ -68,10 +68,7 @@ def _cross(a: Vector3Int, b: Vector3Int) -> Vector3Int:
 
 def _box_voxels(bmin: Vector3Int, bmax: Vector3Int) -> set[Vector3Int]:
     return {
-        (x, y, z)
-        for x in range(bmin[0], bmax[0])
-        for y in range(bmin[1], bmax[1])
-        for z in range(bmin[2], bmax[2])
+        (x, y, z) for x in range(bmin[0], bmax[0]) for y in range(bmin[1], bmax[1]) for z in range(bmin[2], bmax[2])
     }
 
 
