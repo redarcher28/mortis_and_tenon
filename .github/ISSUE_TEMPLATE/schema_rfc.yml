@@ -1,0 +1,46 @@
+name: Schema RFC 契约与决策提案
+description: 提议修改零件库、接口/坐标约定、装配体 JSON Schema、校验报告格式或关键技术决策
+title: "[RFC] "
+labels: ["schema", "rfc"]
+body:
+  - type: input
+    id: decision_id
+    attributes:
+      label: 关联决策编号（可选）
+      description: 如涉及 docs/decisions.md 中的待决项，请填写编号（如 D-005、D-007）。
+      placeholder: D-007
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 变更提案与对比
+      description: 写清当前定义、拟改动内容及选择该方案的理由。
+      placeholder: |
+        ### 当前问题
+        ...
+        ### 建议方案
+        ...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: impacted_modules
+    attributes:
+      label: 受影响的下游模块
+      options:
+        - label: models / core（数据模型与 Schema）
+        - label: engine（几何与连接校验）
+        - label: ai（Prompt / Structured Output / 评测）
+        - label: backend（API 接口）
+        - label: frontend（3D 渲染与错误高亮）
+        - label: fixtures（标准联调样例 JSON）
+
+  - type: dropdown
+    id: breaking
+    attributes:
+      label: 兼容性评估
+      options:
+        - 向后兼容（仅新增可选字段或新零件类型）
+        - 破坏性变更（修改/删除字段或语义，需同步更新 fixtures 与下游适配）
+    validations:
+      required: true

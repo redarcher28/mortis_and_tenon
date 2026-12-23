@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 开发与协作规范（docs/dev-workflow.md）
+    url: https://github.com/redarcher28/mortis_and_tenon/blob/main/docs/dev-workflow.md
+    about: 提 Issue 或开始编码前，请先查阅模块边界、契约变更与多格式 PR 规范。
+  - name: 关键决策日志（docs/decisions.md）
+    url: https://github.com/redarcher28/mortis_and_tenon/blob/main/docs/decisions.md
+    about: 查看已拍板的架构/坐标/技术栈决策与当前待决事项。
