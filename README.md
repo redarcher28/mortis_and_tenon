@@ -23,8 +23,14 @@
 ├── docs/                            # 规范文档与决策日志
 │   ├── dev-workflow.md              # 端到端开发流程规范
 │   └── decisions.md                 # 关键决策记录表
-├── models/
-│   └── structures.py                # 榫卯零件、接口、位姿与连接 Pydantic 数据结构草稿
+├── models/                          # 核心数据契约（v0.1 唯一事实源）
+│   ├── __init__.py                  # 公开契约 API 导出入口
+│   └── structures.py                # 零件库、六面映射、装配体与校验报告 Pydantic 模型
+├── fixtures/                        # 跨模块联调标准 JSON 样例
+│   ├── valid/                       # 几何与连接一致的合法装配体样例
+│   └── invalid/                     # Schema 非法及几何/语义错误样例
+├── tests/                           # 确定性离线自动化测试
+│   └── test_structures.py           # 契约模型、旋转校验、坐标映射与样例回归测试
 ├── study_notes/
 │   └── sunmao-part-catalog-and-representation.md
 ├── serve_brickgpt_vllm.sh           # BrickGPT 本地基线推理启动脚本（vLLM）
@@ -40,9 +46,15 @@
 # 安装基础依赖与开发检查工具（兼容 pip / uv）
 pip install -e ".[dev]"
 
-# 运行静态检查与核心模型导入验证
+# 运行静态检查与单元测试
 ruff check .
-python -c "import models.structures; print(len(models.structures.BLOCK_LIBRARY))"
+pytest
+
+# 验证核心契约导入并查看契约版本与零件库规模
+python -c "import models; print(models.SCHEMA_VERSION, len(models.BLOCK_LIBRARY))"
+
+# 导出核心契约 JSON Schema（SunmaoStructure / SunmaoBlockType / ValidationReport）
+python -c "import json, models; print(json.dumps(models.export_json_schemas(), ensure_ascii=False, indent=2))"
 ```
 
 创建 PR 时请按改动类型选用对应的契约模板（位于 `.github/PULL_REQUEST_TEMPLATE/`）：

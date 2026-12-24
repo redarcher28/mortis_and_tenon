@@ -1,0 +1,228 @@
+{
+  "schema_version": "0.1",
+  "metadata": {
+    "name": "minimal_frame",
+    "description": "Four-post rectangular mortise-and-tenon frame with closed top beam loop.",
+    "expected_stage": "valid"
+  },
+  "blocks": [
+    {
+      "instance_id": "post_sw",
+      "type_id": "post_4_bottom_tenon",
+      "origin_x": 0,
+      "origin_y": 0,
+      "origin_z": 0,
+      "local_x_in_world": "+Y",
+      "local_y_in_world": "+X",
+      "local_z_in_world": "-Z"
+    },
+    {
+      "instance_id": "post_se",
+      "type_id": "post_4_bottom_tenon",
+      "origin_x": 6,
+      "origin_y": 0,
+      "origin_z": 0,
+      "local_x_in_world": "-X",
+      "local_y_in_world": "+Y",
+      "local_z_in_world": "-Z"
+    },
+    {
+      "instance_id": "post_ne",
+      "type_id": "post_4_bottom_tenon",
+      "origin_x": 6,
+      "origin_y": 6,
+      "origin_z": 0,
+      "local_x_in_world": "-Y",
+      "local_y_in_world": "-X",
+      "local_z_in_world": "-Z"
+    },
+    {
+      "instance_id": "post_nw",
+      "type_id": "post_4_bottom_tenon",
+      "origin_x": 0,
+      "origin_y": 6,
+      "origin_z": 0,
+      "local_x_in_world": "+X",
+      "local_y_in_world": "-Y",
+      "local_z_in_world": "-Z"
+    },
+    {
+      "instance_id": "corner_sw",
+      "type_id": "joint_block_3way_corner",
+      "origin_x": 0,
+      "origin_y": 0,
+      "origin_z": 4,
+      "local_x_in_world": "+X",
+      "local_y_in_world": "+Y",
+      "local_z_in_world": "+Z"
+    },
+    {
+      "instance_id": "corner_se",
+      "type_id": "joint_block_3way_corner",
+      "origin_x": 6,
+      "origin_y": 0,
+      "origin_z": 4,
+      "local_x_in_world": "+Y",
+      "local_y_in_world": "-X",
+      "local_z_in_world": "+Z"
+    },
+    {
+      "instance_id": "corner_ne",
+      "type_id": "joint_block_3way_corner",
+      "origin_x": 6,
+      "origin_y": 6,
+      "origin_z": 4,
+      "local_x_in_world": "-X",
+      "local_y_in_world": "-Y",
+      "local_z_in_world": "+Z"
+    },
+    {
+      "instance_id": "corner_nw",
+      "type_id": "joint_block_3way_corner",
+      "origin_x": 0,
+      "origin_y": 6,
+      "origin_z": 4,
+      "local_x_in_world": "-Y",
+      "local_y_in_world": "+X",
+      "local_z_in_world": "+Z"
+    },
+    {
+      "instance_id": "beam_s",
+      "type_id": "beam_4_both_end_tenon",
+      "origin_x": 2,
+      "origin_y": 0,
+      "origin_z": 4,
+      "local_x_in_world": "+X",
+      "local_y_in_world": "+Y",
+      "local_z_in_world": "+Z"
+    },
+    {
+      "instance_id": "beam_e",
+      "type_id": "beam_4_both_end_tenon",
+      "origin_x": 6,
+      "origin_y": 2,
+      "origin_z": 4,
+      "local_x_in_world": "+Y",
+      "local_y_in_world": "-X",
+      "local_z_in_world": "+Z"
+    },
+    {
+      "instance_id": "beam_n",
+      "type_id": "beam_4_both_end_tenon",
+      "origin_x": 2,
+      "origin_y": 6,
+      "origin_z": 4,
+      "local_x_in_world": "-X",
+      "local_y_in_world": "-Y",
+      "local_z_in_world": "+Z"
+    },
+    {
+      "instance_id": "beam_w",
+      "type_id": "beam_4_both_end_tenon",
+      "origin_x": 0,
+      "origin_y": 2,
+      "origin_z": 4,
+      "local_x_in_world": "-Y",
+      "local_y_in_world": "+X",
+      "local_z_in_world": "+Z"
+    }
+  ],
+  "connections": [
+    {
+      "connection_id": "c_post_sw",
+      "block_a_id": "post_sw",
+      "port_a_id": "tenon_nz",
+      "block_b_id": "corner_sw",
+      "port_b_id": "mortise_nz",
+      "joint_kind": "mortise_tenon"
+    },
+    {
+      "connection_id": "c_post_se",
+      "block_a_id": "post_se",
+      "port_a_id": "tenon_nz",
+      "block_b_id": "corner_se",
+      "port_b_id": "mortise_nz",
+      "joint_kind": "mortise_tenon"
+    },
+    {
+      "connection_id": "c_post_ne",
+      "block_a_id": "post_ne",
+      "port_a_id": "tenon_nz",
+      "block_b_id": "corner_ne",
+      "port_b_id": "mortise_nz",
+      "joint_kind": "mortise_tenon"
+    },
+    {
+      "connection_id": "c_post_nw",
+      "block_a_id": "post_nw",
+      "port_a_id": "tenon_nz",
+      "block_b_id": "corner_nw",
+      "port_b_id": "mortise_nz",
+      "joint_kind": "mortise_tenon"
+    },
+    {
+      "connection_id": "c_beam_s_w",
+      "block_a_id": "beam_s",
+      "port_a_id": "tenon_nx",
+      "block_b_id": "corner_sw",
+      "port_b_id": "mortise_px",
+      "joint_kind": "mortise_tenon"
+    },
+    {
+      "connection_id": "c_beam_s_e",
+      "block_a_id": "beam_s",
+      "port_a_id": "tenon_px",
+      "block_b_id": "corner_se",
+      "port_b_id": "mortise_py",
+      "joint_kind": "mortise_tenon"
+    },
+    {
+      "connection_id": "c_beam_e_s",
+      "block_a_id": "beam_e",
+      "port_a_id": "tenon_nx",
+      "block_b_id": "corner_se",
+      "port_b_id": "mortise_px",
+      "joint_kind": "mortise_tenon"
+    },
+    {
+      "connection_id": "c_beam_e_n",
+      "block_a_id": "beam_e",
+      "port_a_id": "tenon_px",
+      "block_b_id": "corner_ne",
+      "port_b_id": "mortise_py",
+      "joint_kind": "mortise_tenon"
+    },
+    {
+      "connection_id": "c_beam_n_e",
+      "block_a_id": "beam_n",
+      "port_a_id": "tenon_nx",
+      "block_b_id": "corner_ne",
+      "port_b_id": "mortise_px",
+      "joint_kind": "mortise_tenon"
+    },
+    {
+      "connection_id": "c_beam_n_w",
+      "block_a_id": "beam_n",
+      "port_a_id": "tenon_px",
+      "block_b_id": "corner_nw",
+      "port_b_id": "mortise_py",
+      "joint_kind": "mortise_tenon"
+    },
+    {
+      "connection_id": "c_beam_w_n",
+      "block_a_id": "beam_w",
+      "port_a_id": "tenon_nx",
+      "block_b_id": "corner_nw",
+      "port_b_id": "mortise_px",
+      "joint_kind": "mortise_tenon"
+    },
+    {
+      "connection_id": "c_beam_w_s",
+      "block_a_id": "beam_w",
+      "port_a_id": "tenon_px",
+      "block_b_id": "corner_sw",
+      "port_b_id": "mortise_py",
+      "joint_kind": "mortise_tenon"
+    }
+  ]
+}

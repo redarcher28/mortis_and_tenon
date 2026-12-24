@@ -1,0 +1,112 @@
+{
+  "schema_version": "0.1",
+  "metadata": {
+    "name": "minimal_airplane",
+    "description": "Minimal slotted airplane demonstrating mortise_tenon and slot_through connections across all four families.",
+    "expected_stage": "valid"
+  },
+  "blocks": [
+    {
+      "instance_id": "fuselage",
+      "type_id": "beam_6_slotted",
+      "origin_x": 4,
+      "origin_y": 5,
+      "origin_z": 3,
+      "local_x_in_world": "+X",
+      "local_y_in_world": "+Y",
+      "local_z_in_world": "+Z"
+    },
+    {
+      "instance_id": "wing_pylon",
+      "type_id": "beam_2_both_end_tenon",
+      "origin_x": 5,
+      "origin_y": 5,
+      "origin_z": 1,
+      "local_x_in_world": "+Z",
+      "local_y_in_world": "+Y",
+      "local_z_in_world": "-X"
+    },
+    {
+      "instance_id": "main_wing",
+      "type_id": "panel_6x2_slot",
+      "origin_x": 6,
+      "origin_y": 2,
+      "origin_z": 0,
+      "local_x_in_world": "+Y",
+      "local_y_in_world": "+X",
+      "local_z_in_world": "-Z"
+    },
+    {
+      "instance_id": "nose_cap",
+      "type_id": "beam_2_side_mortise",
+      "origin_x": 10,
+      "origin_y": 5,
+      "origin_z": 3,
+      "local_x_in_world": "+Y",
+      "local_y_in_world": "-X",
+      "local_z_in_world": "+Z"
+    },
+    {
+      "instance_id": "tail_joint",
+      "type_id": "joint_block_3way_corner",
+      "origin_x": 2,
+      "origin_y": 4,
+      "origin_z": 2,
+      "local_x_in_world": "+X",
+      "local_y_in_world": "-Y",
+      "local_z_in_world": "-Z"
+    },
+    {
+      "instance_id": "tail_fin",
+      "type_id": "post_4_bottom_tenon",
+      "origin_x": 2,
+      "origin_y": 4,
+      "origin_z": 4,
+      "local_x_in_world": "-Y",
+      "local_y_in_world": "+X",
+      "local_z_in_world": "+Z"
+    }
+  ],
+  "connections": [
+    {
+      "connection_id": "c_fuselage_pylon",
+      "block_a_id": "wing_pylon",
+      "port_a_id": "tenon_px",
+      "block_b_id": "fuselage",
+      "port_b_id": "slot_through_nz_2",
+      "joint_kind": "slot_through"
+    },
+    {
+      "connection_id": "c_pylon_wing",
+      "block_a_id": "wing_pylon",
+      "port_a_id": "tenon_nx",
+      "block_b_id": "main_wing",
+      "port_b_id": "slot_through_nz",
+      "joint_kind": "slot_through"
+    },
+    {
+      "connection_id": "c_fuselage_nose",
+      "block_a_id": "fuselage",
+      "port_a_id": "tenon_px",
+      "block_b_id": "nose_cap",
+      "port_b_id": "mortise_py",
+      "joint_kind": "mortise_tenon"
+    },
+    {
+      "connection_id": "c_fuselage_tail",
+      "block_a_id": "fuselage",
+      "port_a_id": "tenon_nx",
+      "block_b_id": "tail_joint",
+      "port_b_id": "mortise_px",
+      "joint_kind": "mortise_tenon"
+    },
+    {
+      "connection_id": "c_tail_fin",
+      "block_a_id": "tail_fin",
+      "port_a_id": "tenon_nz",
+      "block_b_id": "tail_joint",
+      "port_b_id": "mortise_nz",
+      "joint_kind": "mortise_tenon"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.1",
+  "metadata": {
+    "name": "invalid_collision_and_mismatch",
+    "description": "Engine-invalid fixture: parses cleanly as SunmaoStructure, but two beams collide in [4,6)x[2,4)x[2,4) and their declared ports misalign in position and normal.",
+    "expected_stage": "engine",
+    "expected_errors": "collision,port_geometry_mismatch"
+  },
+  "blocks": [
+    {
+      "instance_id": "beam_a",
+      "type_id": "beam_4_both_end_tenon",
+      "origin_x": 2,
+      "origin_y": 2,
+      "origin_z": 2,
+      "local_x_in_world": "+X",
+      "local_y_in_world": "+Y",
+      "local_z_in_world": "+Z"
+    },
+    {
+      "instance_id": "beam_b",
+      "type_id": "beam_4_top_mortise",
+      "origin_x": 4,
+      "origin_y": 2,
+      "origin_z": 2,
+      "local_x_in_world": "+X",
+      "local_y_in_world": "+Y",
+      "local_z_in_world": "+Z"
+    }
+  ],
+  "connections": [
+    {
+      "connection_id": "c_bad_align",
+      "block_a_id": "beam_a",
+      "port_a_id": "tenon_px",
+      "block_b_id": "beam_b",
+      "port_b_id": "mortise_pz",
+      "joint_kind": "mortise_tenon"
+    }
+  ]
+}

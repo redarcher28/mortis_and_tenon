@@ -1,0 +1,69 @@
+{
+  "schema_version": "0.1",
+  "metadata": {
+    "name": "invalid_disconnected",
+    "description": "Engine-invalid fixture: parses cleanly as SunmaoStructure with two locally valid, collision-free sub-assemblies that form two disconnected components.",
+    "expected_stage": "engine",
+    "expected_errors": "disconnected_structure"
+  },
+  "blocks": [
+    {
+      "instance_id": "post_a",
+      "type_id": "post_4_bottom_tenon",
+      "origin_x": 0,
+      "origin_y": 0,
+      "origin_z": 0,
+      "local_x_in_world": "+Y",
+      "local_y_in_world": "+X",
+      "local_z_in_world": "-Z"
+    },
+    {
+      "instance_id": "corner_a",
+      "type_id": "joint_block_3way_corner",
+      "origin_x": 0,
+      "origin_y": 0,
+      "origin_z": 4,
+      "local_x_in_world": "+X",
+      "local_y_in_world": "+Y",
+      "local_z_in_world": "+Z"
+    },
+    {
+      "instance_id": "post_b",
+      "type_id": "post_4_bottom_tenon",
+      "origin_x": 8,
+      "origin_y": 0,
+      "origin_z": 0,
+      "local_x_in_world": "+Y",
+      "local_y_in_world": "+X",
+      "local_z_in_world": "-Z"
+    },
+    {
+      "instance_id": "corner_b",
+      "type_id": "joint_block_3way_corner",
+      "origin_x": 8,
+      "origin_y": 0,
+      "origin_z": 4,
+      "local_x_in_world": "+X",
+      "local_y_in_world": "+Y",
+      "local_z_in_world": "+Z"
+    }
+  ],
+  "connections": [
+    {
+      "connection_id": "c_comp_a",
+      "block_a_id": "post_a",
+      "port_a_id": "tenon_nz",
+      "block_b_id": "corner_a",
+      "port_b_id": "mortise_nz",
+      "joint_kind": "mortise_tenon"
+    },
+    {
+      "connection_id": "c_comp_b",
+      "block_a_id": "post_b",
+      "port_a_id": "tenon_nz",
+      "block_b_id": "corner_b",
+      "port_b_id": "mortise_nz",
+      "joint_kind": "mortise_tenon"
+    }
+  ]
+}

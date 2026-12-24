@@ -1,0 +1,148 @@
+{
+  "schema_version": "0.1",
+  "metadata": {
+    "name": "minimal_chair",
+    "description": "Minimal 3D chair using post, panel, joint_block, and beam families.",
+    "expected_stage": "valid"
+  },
+  "blocks": [
+    {
+      "instance_id": "seat_panel",
+      "type_id": "panel_4x4_edge_mortise",
+      "origin_x": 2,
+      "origin_y": 2,
+      "origin_z": 4,
+      "local_x_in_world": "+X",
+      "local_y_in_world": "+Y",
+      "local_z_in_world": "+Z"
+    },
+    {
+      "instance_id": "leg_fl",
+      "type_id": "post_4_bottom_tenon",
+      "origin_x": 1,
+      "origin_y": 1,
+      "origin_z": 0,
+      "local_x_in_world": "-Y",
+      "local_y_in_world": "-X",
+      "local_z_in_world": "-Z"
+    },
+    {
+      "instance_id": "leg_fr",
+      "type_id": "post_4_bottom_tenon",
+      "origin_x": 5,
+      "origin_y": 1,
+      "origin_z": 0,
+      "local_x_in_world": "+X",
+      "local_y_in_world": "-Y",
+      "local_z_in_world": "-Z"
+    },
+    {
+      "instance_id": "leg_br",
+      "type_id": "post_4_bottom_tenon",
+      "origin_x": 5,
+      "origin_y": 5,
+      "origin_z": 0,
+      "local_x_in_world": "+Y",
+      "local_y_in_world": "+X",
+      "local_z_in_world": "-Z"
+    },
+    {
+      "instance_id": "leg_bl",
+      "type_id": "post_4_bottom_tenon",
+      "origin_x": 1,
+      "origin_y": 5,
+      "origin_z": 0,
+      "local_x_in_world": "-X",
+      "local_y_in_world": "+Y",
+      "local_z_in_world": "-Z"
+    },
+    {
+      "instance_id": "back_joint",
+      "type_id": "block_2_end_tenon_top_mortise",
+      "origin_x": 3,
+      "origin_y": 6,
+      "origin_z": 4,
+      "local_x_in_world": "-Y",
+      "local_y_in_world": "+X",
+      "local_z_in_world": "+Z"
+    },
+    {
+      "instance_id": "back_post",
+      "type_id": "post_4_both_end_tenon",
+      "origin_x": 3,
+      "origin_y": 6,
+      "origin_z": 6,
+      "local_x_in_world": "-Y",
+      "local_y_in_world": "+X",
+      "local_z_in_world": "+Z"
+    },
+    {
+      "instance_id": "back_rail",
+      "type_id": "beam_4_top_mortise",
+      "origin_x": 2,
+      "origin_y": 6,
+      "origin_z": 10,
+      "local_x_in_world": "+X",
+      "local_y_in_world": "-Y",
+      "local_z_in_world": "-Z"
+    }
+  ],
+  "connections": [
+    {
+      "connection_id": "c_leg_fl",
+      "block_a_id": "leg_fl",
+      "port_a_id": "tenon_nz",
+      "block_b_id": "seat_panel",
+      "port_b_id": "mortise_nz_00",
+      "joint_kind": "mortise_tenon"
+    },
+    {
+      "connection_id": "c_leg_fr",
+      "block_a_id": "leg_fr",
+      "port_a_id": "tenon_nz",
+      "block_b_id": "seat_panel",
+      "port_b_id": "mortise_nz_30",
+      "joint_kind": "mortise_tenon"
+    },
+    {
+      "connection_id": "c_leg_br",
+      "block_a_id": "leg_br",
+      "port_a_id": "tenon_nz",
+      "block_b_id": "seat_panel",
+      "port_b_id": "mortise_nz_33",
+      "joint_kind": "mortise_tenon"
+    },
+    {
+      "connection_id": "c_leg_bl",
+      "block_a_id": "leg_bl",
+      "port_a_id": "tenon_nz",
+      "block_b_id": "seat_panel",
+      "port_b_id": "mortise_nz_03",
+      "joint_kind": "mortise_tenon"
+    },
+    {
+      "connection_id": "c_back_joint",
+      "block_a_id": "back_joint",
+      "port_a_id": "tenon_px",
+      "block_b_id": "seat_panel",
+      "port_b_id": "mortise_py",
+      "joint_kind": "mortise_tenon"
+    },
+    {
+      "connection_id": "c_back_post_bot",
+      "block_a_id": "back_post",
+      "port_a_id": "tenon_nz",
+      "block_b_id": "back_joint",
+      "port_b_id": "mortise_pz",
+      "joint_kind": "mortise_tenon"
+    },
+    {
+      "connection_id": "c_back_post_top",
+      "block_a_id": "back_post",
+      "port_a_id": "tenon_pz",
+      "block_b_id": "back_rail",
+      "port_b_id": "mortise_pz",
+      "joint_kind": "mortise_tenon"
+    }
+  ]
+}
